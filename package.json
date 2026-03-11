@@ -1,0 +1,34 @@
+{
+  "name": "bun-supervise-worker",
+  "version": "0.1.0",
+  "description": "A tiny restartable Worker wrapper for Bun.",
+  "keywords": [
+    "bun",
+    "supervisor",
+    "worker"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir ./dist --target bun --format esm",
+    "check": "oxfmt --check . && oxlint --deny-warnings . && tsgo --project tsconfig.json",
+    "format": "oxfmt . && oxlint --fix --deny-warnings .",
+    "lint": "oxlint --deny-warnings .",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.10",
+    "@typescript/native-preview": "7.0.0-dev.20260310.1",
+    "oxfmt": "^0.38.0",
+    "oxlint": "^1.53.0"
+  },
+  "packageManager": "bun@1.3.10"
+}
